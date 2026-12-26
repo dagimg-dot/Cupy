@@ -55,8 +55,8 @@ Headings are Pinned, Today, Yesterday and Earlier.
 |---|---|
 | Save what I copy | Off, nothing is saved and the handle is gone. The clips stay. |
 | Edge panel | A page of its own, see below |
-| Accessibility | Only there while Cupy isn't allowed. Opens Android's page for it. |
-| Show over other apps | Only there while it isn't allowed. Opens Android's page for it. |
+| Accessibility | On, or off in red. Opens Android's page for it. |
+| Display over other apps | On, or off in red. Opens Android's page for it. |
 | Light or dark, Themes | As in doto: Graphite unless another is chosen, one for light and one for dark |
 | Clear history | Asks: all but the pinned, or everything. Everything also empties the phone's clipboard. |
 

@@ -182,6 +182,19 @@ class Hands {
     }
 
     @Test
+    fun `both permissions are in the settings, allowed or not`() = phone {
+        ui { model.go(Tab.Settings) }
+        assertEquals(2, ui.onAllNodesWithText("On").fetchSemanticsNodes().size)
+        tap("Display over other apps")
+        assertTrue(around.askedToFloat)
+
+        ui { model.allowed = false }
+        ui.onNodeWithText("Off").assertIsDisplayed()
+        tap("Accessibility")
+        assertEquals(1, around.asked)
+    }
+
+    @Test
     fun `switched off, it says so`() = phone(clips("one")) {
         ui { model.go(Tab.Settings) }
         tap("Save what I copy")

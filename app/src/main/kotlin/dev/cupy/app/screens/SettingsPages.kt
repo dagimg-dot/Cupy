@@ -84,6 +84,13 @@ private fun Line() = Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1
 @Composable
 private fun Onward() = Icon(Glyph.Next, LocalColors.current.tertiary, 16.dp)
 
+/** Whether Android allows it. It is changed on Android's own page. */
+@Composable
+private fun State(on: Boolean) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Text(if (on) "On" else "Off", size = Size.control, color = if (on) LocalColors.current.secondary else LocalColors.current.danger)
+    Onward()
+}
+
 @Composable
 fun SettingsPage(m: Model, bar: BarState) {
     val s = m.settings
@@ -97,17 +104,15 @@ fun SettingsPage(m: Model, bar: BarState) {
             Arrangement.spacedBy(16.dp),
         ) {
             Card {
-                if (!m.allowed) {
-                    Named("Accessibility is off", "Cupy needs it to save what you copy as you copy it", Modifier.press(then = m::allow), LocalColors.current.danger) { Onward() }
-                    Line()
-                }
-                if (!m.floats) {
-                    Named("Show over other apps", "Keeps the handle while accessibility is off", Modifier.press(then = m::float)) { Onward() }
-                    Line()
-                }
                 Named("Save what I copy", "And show the handle at the edge of the screen", Modifier.toggleable(s.save, role = Role.Switch) { m.set(s.copy(save = it)) }) { Switch(s.save) }
                 Line()
                 Named("Edge panel", "On the ${if (s.edge.left) "left" else "right"}, ${s.edge.color.label.lowercase()} handle", Modifier.press { m.open(Page.Edge) }) { Onward() }
+            }
+
+            Card {
+                Named("Accessibility", "Saves what you copy as you copy it", Modifier.press(then = m::allow)) { State(m.allowed) }
+                Line()
+                Named("Display over other apps", "Keeps the handle while accessibility is off", Modifier.press(then = m::float)) { State(m.floats) }
             }
 
             Card {
