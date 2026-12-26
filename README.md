@@ -21,7 +21,9 @@ cupy keeps the text and images you copy on an Android phone. Pull the handle at 
 
 ## Install
 
-It needs Android 9 or later. To build it: a JDK 17 and the Android SDK, whose folder goes in `local.properties` as `sdk.dir=/path/to/Sdk`.
+Download the APK from [Releases](https://github.com/dagimg-dot/Cupy/releases/latest) and open it on the phone. It needs Android 9 or later.
+
+To build it instead: a JDK 17 and the Android SDK, whose folder goes in `local.properties` as `sdk.dir=/path/to/Sdk`.
 
 ```sh
 ./gradlew --no-daemon :app:assembleRelease

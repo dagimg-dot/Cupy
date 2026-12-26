@@ -14,8 +14,8 @@ android {
         applicationId = "dev.cupy.app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     // An app only updates one signed with the same key, so there is one, kept out of git. The file is the secret.
