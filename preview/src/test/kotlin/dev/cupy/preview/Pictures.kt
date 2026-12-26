@@ -1,5 +1,7 @@
 package dev.cupy.preview
 
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import dev.cupy.app.screens.SplashAt
 import dev.cupy.app.state.Ink
 import dev.cupy.app.state.Extent
@@ -36,6 +38,19 @@ class Pictures {
             shot("panel-held-$look")
             ui { slide.grab(); slide.pull(-slide.wide * 0.5f) }
             shot("panel-pulled-$look")
+        }
+    }
+
+    @Test
+    fun access() {
+        for (floats in listOf(true, false)) phone(usual, panel = true) {
+            ui { model.floats = floats; slide.open = true }
+            ui.onNodeWithContentDescription("Accessibility is on").performClick()
+            shot(if (floats) "access-on" else "access-float")
+        }
+        for (dark in listOf(true, false)) phone(usual, dark = dark, panel = true) {
+            ui { model.allowed = false; slide.open = true }
+            shot("access-off-${if (dark) "dark" else "light"}")
         }
     }
 
@@ -85,7 +100,7 @@ class Pictures {
 
     @Test
     fun trouble() = phone(listOf(Clip(1, image = "broken", at = NOW), Clip(2, "A clip", at = NOW - 1, from = "gone"))) {
-        ui { model.allowed = false }
+        ui { model.allowed = false; model.floats = false }
         shot("not-allowed")
         ui { model.go(Tab.Settings) }
         shot("not-allowed-settings")

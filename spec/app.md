@@ -10,7 +10,11 @@ It isn't there while the phone is locked: what was copied is nobody else's to re
 
 ## The panel
 
-The clips, newest first, with the pinned ones above them. A tap copies a clip and closes the panel. Holding one shows Pin and Delete. The gear opens Settings in the app.
+The clips, newest first, with the pinned ones above them. A tap copies a clip and closes the panel. Holding one shows Pin and Delete. The gear opens Settings in the app. The figure beside it shows whether Cupy has accessibility: bright while it has, grey and crossed out while it hasn't.
+
+Banks' apps may refuse to run while any app has accessibility, so it can be turned off there: a tap on the figure asks, and a second one does it. Turning it on again is Android's to do, so a tap on the crossed out figure opens Android's list at Cupy's row.
+
+The handle and the panel stay while accessibility is off, if Cupy is allowed to show over other apps. Until it is, the panel asks for that instead of turning accessibility off. Copies aren't noticed then: only what is on the clipboard when the panel or the app opens is saved.
 
 It closes with a tap beside it, a swipe back to its edge, or Back.
 
@@ -52,6 +56,7 @@ Headings are Pinned, Today, Yesterday and Earlier.
 | Save what I copy | Off, nothing is saved and the handle is gone. The clips stay. |
 | Edge panel | A page of its own, see below |
 | Accessibility | Only there while Cupy isn't allowed. Opens Android's page for it. |
+| Show over other apps | Only there while it isn't allowed. Opens Android's page for it. |
 | Light or dark, Themes | As in doto: Graphite unless another is chosen, one for light and one for dark |
 | Clear history | Asks: all but the pinned, or everything. Everything also empties the phone's clipboard. |
 

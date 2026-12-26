@@ -262,6 +262,30 @@ class Hands {
     }
 
     @Test
+    fun `accessibility is turned off in the panel, and on again in Android's settings`() = phone(usual, panel = true) {
+        ui { slide.open = true }
+        press("Accessibility is on")
+        tap("Turn off")
+        ui.mainClock.advanceTimeBy(500)
+        ui.waitUntil { around.refused }
+        assertFalse(slide.open)
+
+        ui { model.allowed = false; slide.times++; slide.open = true }
+        press("Accessibility is off")
+        assertEquals(1, around.asked)
+        assertFalse(slide.open)
+    }
+
+    @Test
+    fun `it isn't turned off before the handle can stay without it`() = phone(usual, panel = true) {
+        ui { model.floats = false; slide.open = true }
+        press("Accessibility is on")
+        tap("Allow")
+        assertTrue(around.askedToFloat)
+        assertFalse(around.refused)
+    }
+
+    @Test
     fun `on the left, it is swiped away to the left`() = phone(usual, Settings(edge = Edge(left = true)), panel = true) {
         ui { slide.open = true }
         val card = ui.onNodeWithText("1000 2345 6789")

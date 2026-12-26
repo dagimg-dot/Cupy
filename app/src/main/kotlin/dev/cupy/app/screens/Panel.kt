@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,6 +27,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.AbsoluteAlignment
@@ -44,6 +46,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.cupy.app.state.Model
+import dev.cupy.app.ui.Button
+import dev.cupy.app.ui.Card
 import dev.cupy.app.ui.Glyph
 import dev.cupy.app.ui.Host
 import dev.cupy.app.ui.IconButton
@@ -118,6 +122,7 @@ fun Panel(m: Model, host: Host, slide: Slide, settings: () -> Unit) = Look(host,
     // Which way is out of the screen.
     val out = if (edge.left) -1 else 1
     LaunchedEffect(slide.held, slide.open, still) { slide.follow(still) }
+    var asking by remember(slide.times) { mutableStateOf(false) }
 
     Box(
         Modifier
@@ -152,7 +157,26 @@ fun Panel(m: Model, host: Host, slide: Slide, settings: () -> Unit) = Look(host,
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Clips", Modifier.weight(1f).semantics { heading() }, Size.large, weight = FontWeight.Bold, lines = 1)
+                IconButton(if (m.allowed) Glyph.Access else Glyph.NoAccess, if (m.allowed) "Accessibility is on" else "Accessibility is off", color = if (m.allowed) k.accent else k.secondary, size = 20.dp) {
+                    if (m.allowed) asking = !asking else {
+                        slide.open = false
+                        m.allow()
+                    }
+                }
                 IconButton(Glyph.Settings, "Settings", color = k.secondary, size = 20.dp, then = settings)
+            }
+
+            if (asking && m.allowed) Card(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
+                Column(Modifier.padding(14.dp), Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        if (m.floats) "Turn accessibility off? The handle stays, but only the last thing you copied is saved, when you open this panel." else "To stay here without accessibility, Cupy has to be allowed over other apps. Choose Cupy in the list that opens.",
+                        size = Size.control,
+                    )
+                    Button(if (m.floats) "Turn off" else "Allow", Modifier.fillMaxWidth()) {
+                        slide.open = false
+                        if (m.floats) m.refuse() else m.float()
+                    }
+                }
             }
 
             Box(Modifier.fillMaxSize()) {
