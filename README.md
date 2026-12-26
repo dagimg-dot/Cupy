@@ -1,30 +1,40 @@
-# Slat
+<div align="center">
 
-<p align="center">
-  <img src="assets/icon.png" alt="Slat Logo" width="200">
-</p>
+# cupy
 
-Slat is an intuitive edge panel for Android that streamlines your mobile experience. It provides instant access to essential tools and information right from the edge of your screen, designed for speed and ease of use. (Currently only supporting clipboard access)
+<p><strong>What you copied, a swipe away.</strong></p>
 
-## Features
+<img src="assets/screenshot.png" alt="cupy on a phone: the clips as cards in two columns, and the panel over another app" width="720">
 
-- **Global Toggle**: to enable and disable slat
-- **Clipboard with Text and Image Support**: A clipboard manager that captures and previews both text snippets and images, keeping your most important data just a swipe away.
+</div>
 
-## Preview
+cupy keeps the text and images you copy on an Android phone. Pull the handle at the edge of the screen in any app, tap a clip, and paste it.
 
-<p align="center">
-  <img src="assets/preview_1.png" alt="Slat Preview" width="200">
-  <img src="assets/preview_2.png" alt="Slat Preview" width="200">
-</p>
+- Tap a clip to copy it again. Swipe it right to pin it, left to delete it, or hold it for both. In the panel, hold it.
+- Hold the handle to move it up or down. Its side, size and color are in Settings, under Edge panel.
+- It keeps the last 500 clips. Pinned ones stay.
+- What an app marks as sensitive, such as a password, is kept hidden until you ask to see it.
+- Nothing leaves the phone. cupy has no permission to use the internet and is left out of Android's backups.
 
-## Development
+## Install
 
-For architecture details, prerequisites, multi-architecture setup (x86_64 vs. aarch64/ARM64), and Makefile workflows, see the [Developer Guide](DEVELOPMENT.md).
+It needs Android 9 or later. To build it: a JDK 17 and the Android SDK, whose folder goes in `local.properties` as `sdk.dir=/path/to/Sdk`.
 
-## License
+```sh
+./gradlew --no-daemon :app:assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
 
-Slat is free software, licensed under the [GNU GPL v3](LICENSE) or later.
+Then open cupy and allow it under accessibility. Android lets an app read the clipboard only while its window is in front, and this is how cupy notices a copy and draws the handle. If you installed the APK from a file and the switch is grey, open App info for cupy, then the menu at the top right, and choose "Allow restricted settings".
 
-Spring-animation constants for the panel slide are derived from
-[Smart Edge](https://github.com/Imtiaz-Official/Smart-Edge) (MIT).
+Android shows "cupy pasted from your clipboard" when a copy is saved. That message is Android's own. To be rid of it, for every app, turn off "Show clipboard access" in the phone's privacy settings.
+
+The app is signed with `cupy.keystore`, which Git ignores. Keep that file: a build signed with another key can't update an app that is installed.
+
+## Coming from Slat
+
+cupy is Slat, written again. It is a separate app and starts with an empty history. Turn Slat off, or there will be two handles.
+
+## Credits
+
+Based on Slat (GPL-3.0). The look comes from doto. Themes ported from vicinae (GPL-3.0), palettes by their authors. Lexend is under the SIL Open Font License.
