@@ -1,11 +1,13 @@
 package dev.cupy.preview
 
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.performTextClearance
+import dev.cupy.app.history.editable
 import dev.cupy.app.screens.Splash
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import dev.cupy.app.state.Ink
-import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
 import androidx.compose.ui.test.performScrollTo
@@ -28,6 +30,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeUp
 import dev.cupy.app.history.Clip
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Page
 import dev.cupy.app.state.Settings
 import dev.cupy.app.state.Tab
@@ -125,6 +128,67 @@ class Hands {
         press("Delete")
         assertEquals(listOf("two"), texts)
     }
+
+    @Test
+    fun `a text is edited, kept and copied`() = phone(clips("one", "two")) {
+        hold("two")
+        press("Edit")
+        ui.onNodeWithText("Save and copy").assertIsNotEnabled()
+
+        ui.onNodeWithContentDescription("Text of the clip").performTextInput(" more")
+        tap("Save and copy")
+        assertEquals(listOf("two more", "one"), texts)
+        assertEquals("two more", around.copied?.text)
+        assertTrue(model.pages.isEmpty())
+    }
+
+    @Test
+    fun `when the phone is full, the edited words stay on the page`() = phone(clips("one")) {
+        hold("one")
+        press("Edit")
+        ui.onNodeWithContentDescription("Text of the clip").performTextInput(" more")
+        box.full = true
+        tap("Save and copy")
+        ui.onNodeWithText("This couldn't be saved.").assertIsDisplayed()
+        ui.onNodeWithText("one more").assertIsDisplayed()
+        assertNull(around.copied)
+
+        box.full = false
+        tap("Save and copy")
+        assertEquals(listOf("one more"), texts)
+        assertTrue(model.pages.isEmpty())
+    }
+
+    @Test
+    fun `back from editing changes nothing, and no words can't be saved`() = phone(clips("one")) {
+        hold("one")
+        press("Edit")
+        ui.onNodeWithContentDescription("Text of the clip").performTextClearance()
+        ui.onNodeWithText("Save and copy").assertIsNotEnabled()
+        press("Back")
+        assertEquals(listOf("one"), texts)
+        assertNull(around.copied)
+    }
+
+    @Test
+    fun `from the panel, a text is edited in the app`() = phone(clips("one"), panel = true) {
+        ui { model.open(Page.Themes); slide.open = true }
+        hold("one")
+        press("Edit")
+        assertFalse(slide.open)
+        assertEquals(listOf(Page.Edit), model.pages.toList())
+        assertEquals("one", model.editing?.text)
+    }
+
+    @Test
+    fun `an image, a secret and a very long text have no edit`() =
+        phone(listOf(Clip(1, "hunter2", at = NOW, secret = true), Clip(2, image = "x.png", at = NOW - 1), Clip(3, "a ".repeat(10_001), at = NOW - 2))) {
+            assertTrue(history.clips.value!!.none { it.editable })
+            press("Show")
+            hold("hunter2")
+            ui.onNodeWithContentDescription("Delete").assertIsDisplayed()
+            assertEquals(0, ui.onAllNodesWithContentDescription("Edit").fetchSemanticsNodes().size)
+        }
 
     @Test
     fun `all of it can be done by voice`() = phone(clips("one", "two")) {

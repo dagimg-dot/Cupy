@@ -51,8 +51,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -116,6 +118,7 @@ fun Cupy(m: Model, host: Host) = Look(host, m.settings) {
                     when (shown) {
                         null -> places.SaveableStateProvider(m.tab) { if (m.tab == Tab.Clips) ClipsPage(m, bar) else SettingsPage(m, bar) }
                         Page.Search -> SearchPage(m)
+                        Page.Edit -> EditPage(m)
                         Page.Edge -> EdgePage(m)
                         Page.Themes -> ThemesPage(m)
                     }
@@ -174,10 +177,11 @@ fun PageTitle(name: String) =
     Text(name, Modifier.fillMaxWidth().padding(start = EDGE, end = EDGE, top = 14.dp, bottom = 10.dp).semantics { heading() }, Size.page, weight = FontWeight.Bold, lines = 1)
 
 @Composable
-fun PageTop(name: String, back: () -> Unit) {
+fun PageTop(name: String, back: () -> Unit, end: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(Glyph.Back, "Back", then = back)
         Text(name, Modifier.weight(1f).padding(start = 4.dp).semantics { heading() }, 20.sp, weight = FontWeight.SemiBold, lines = 1)
+        end()
     }
 }
 
@@ -259,5 +263,29 @@ private fun SearchPage(m: Model) {
         val found = remember(m.clips, words) { m.clips.orEmpty().with(words) }
         if (found.isEmpty()) Text("No clip has that.", Modifier.padding(horizontal = EDGE, vertical = 12.dp), color = k.secondary)
         ClipList(m, found, CARDS, swipes = true, headings = false, LocalHost.current.keyboard().asPaddingValues().calculateBottomPadding() + 8.dp) { m.copy(it) }
+    }
+}
+
+/** The button is at the top, where the keyboard never covers it. */
+@Composable
+private fun EditPage(m: Model) {
+    val k = LocalColors.current
+    val clip = m.editing ?: return
+    val focus = remember { FocusRequester() }
+    val old = clip.text.orEmpty()
+    var new by remember(clip.id) { mutableStateOf(TextFieldValue(old, TextRange(old.length))) }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+
+    Column(Modifier.fillMaxSize().windowInsetsPadding(LocalHost.current.statusBar()).windowInsetsPadding(LocalHost.current.keyboard())) {
+        PageTop("Edit", m::back) {
+            Button("Save and copy", Modifier.padding(end = 8.dp).widthIn(max = 180.dp), enabled = new.text != old && new.text.isNotBlank()) { m.save(new.text) }
+        }
+        BasicTextField(
+            new,
+            { new = it },
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = EDGE, vertical = 8.dp).focusRequester(focus).semantics { contentDescription = "Text of the clip" },
+            textStyle = style(Size.list, k.text),
+            cursorBrush = SolidColor(k.accent),
+        )
     }
 }

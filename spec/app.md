@@ -1,6 +1,6 @@
 # What the person sees
 
-Cupy keeps what is copied on the phone, text and images, and gives it back from a panel at the edge of the screen. It does what Slat did. The settings for the edge panel are the one thing more.
+Cupy keeps what is copied on the phone, text and images, and gives it back from a panel at the edge of the screen. It does what Slat did. The settings for the edge panel and editing a clip are what is more.
 
 ## The handle
 
@@ -10,7 +10,7 @@ It isn't there while the phone is locked: what was copied is nobody else's to re
 
 ## The panel
 
-The clips, newest first, with the pinned ones above them. A tap copies a clip and closes the panel. Holding one shows Pin and Delete. The gear opens Settings in the app. The figure beside it shows whether Cupy has accessibility: bright while it has, grey and crossed out while it hasn't.
+The clips, newest first, with the pinned ones above them. A tap copies a clip and closes the panel. Holding one shows Pin, Edit and Delete. Edit opens the app, where there is room for the keyboard. The gear opens Settings in the app. The figure beside it shows whether Cupy has accessibility: bright while it has, grey and crossed out while it hasn't.
 
 Banks' apps may refuse to run while any app has accessibility, so it can be turned off there: a tap on the figure asks, and a second one does it. Turning it on again is Android's to do, so a tap on the crossed out figure opens Android's list at Cupy's row.
 
@@ -22,7 +22,7 @@ It closes with a tap beside it, a swipe back to its edge, or Back.
 
 Two pages in the bar at the bottom, Clips and Settings, with a round button for search beside it. The bar gets smaller while a list is scrolled down.
 
-Clips has the same list with more room. A swipe to the right pins a clip or takes the pin away, and a swipe to the left deletes it. Holding a clip shows the same two as buttons in place of the line under it, so no card moves, and a screen reader has them as actions of the card.
+Clips has the same list with more room. A swipe to the right pins a clip or takes the pin away, and a swipe to the left deletes it. Holding a clip shows the same two as buttons, and Edit between them, in place of the line under it, so no card moves, and a screen reader has them as actions of the card.
 
 When it is opened, a pill copies itself on the theme's page, the two lean into a heart, and the name comes under it. Then the logo fades, and the app comes in after it. That takes two seconds, and a tap goes straight to the fading. It is only there when Cupy starts, not when somebody comes back to it or comes from the gear in the panel. With the phone's animations off, or with TalkBack, there is none of it.
 
@@ -42,6 +42,14 @@ Each is a card, as tall as what is in it. They stand in as many columns as there
 Under it are the icon of the app it came from, and the time. The day is in the heading, so the card doesn't repeat it. Whatever is shown, all of it is copied.
 
 Headings are Pinned, Today, Yesterday and Earlier.
+
+## Editing
+
+A text can be changed before it is pasted: Edit opens it on a page of its own, with the cursor at its end. "Save and copy" puts the new words in place of the old, at the top of the list and on the phone's clipboard. It does nothing while the words are the same or there are none. Back leaves the clip as it was.
+
+- A pinned clip stays pinned. If another clip has the same words already, the two become one.
+- Deleted while it is being edited, it is kept as a new clip.
+- An image can't be edited, nor can a text marked as sensitive or one longer than 20,000 letters. They have no Edit.
 
 ## What is kept
 
@@ -89,3 +97,4 @@ Motion follows the phone's own setting for animations.
 | Copying from the app, before Android 13 | Copied. Later ones say so themselves. |
 | An image that is gone | This image is no longer there. |
 | A text Android refuses to take | This is too long to copy. |
+| An edited text that can't be kept, as when the phone is full | This couldn't be saved. The page stays, with the words in it. |

@@ -15,7 +15,7 @@ import java.time.LocalDate
 
 enum class Tab { Clips, Settings }
 
-enum class Page { Search, Edge, Themes }
+enum class Page { Search, Edit, Edge, Themes }
 
 class Notice(val words: String, val undo: List<Clip> = emptyList())
 
@@ -66,6 +66,8 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
     val pages = mutableStateListOf<Page>()
     var clearing by mutableStateOf(false)
     var search by mutableStateOf("")
+    var editing by mutableStateOf<Clip?>(null)
+        private set
 
     var notice by mutableStateOf<Notice?>(null)
         private set
@@ -82,6 +84,7 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
 
     fun go(to: Tab) {
         tab = to
+        clearing = false
         pages.clear()
     }
 
@@ -118,6 +121,22 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
         if (!outside.tellsOfCopies) tell(Notice("Copied"))
         scope.launch { history.used(clip.id) }
         return true
+    }
+
+    fun edit(clip: Clip) {
+        editing = clip
+        open(Page.Edit)
+    }
+
+    fun save(text: String) {
+        val clip = editing ?: return
+        scope.launch {
+            // The page stays when it can't be saved, or the words would be lost.
+            val edited = runCatching { history.edit(clip, text) }.getOrNull() ?: return@launch tell(Notice("This couldn't be saved."))
+
+            if (pages.lastOrNull() == Page.Edit) back()
+            copy(edited)
+        }
     }
 
     fun pin(clip: Clip) = scope.launch { history.pin(clip.id, !clip.pinned) }

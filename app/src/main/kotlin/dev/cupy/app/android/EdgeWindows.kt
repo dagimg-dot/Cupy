@@ -29,7 +29,6 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import dev.cupy.app.screens.Panel
 import dev.cupy.app.screens.Slide
 import dev.cupy.app.state.Edge
-import dev.cupy.app.state.Tab
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -170,7 +169,6 @@ class EdgeWindows(private val context: Context, type: Int, private val app: () -
                     setContent {
                         Panel(context.cupy.model, context.cupy.phone, slide) {
                             slide.open = false
-                            context.cupy.model.go(Tab.Settings)
                             context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         }
                     }

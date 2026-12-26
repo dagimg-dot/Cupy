@@ -1,5 +1,6 @@
 package dev.cupy.preview
 
+import dev.cupy.app.state.Opacity
 import org.json.JSONArray
 import java.io.File
 import dev.cupy.app.history.Body
@@ -16,7 +17,6 @@ import dev.cupy.app.state.Appearance
 import dev.cupy.app.state.Edge
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Ink
-import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -133,6 +133,50 @@ class Rules {
         h.addText("one")
         h.restore(gone)
         assertEquals(listOf("one"), h.texts)
+    }
+
+    @Test
+    fun `edited, it has the new words, is at the top, and stays pinned`() = runBlocking {
+        val box = Box()
+        val h = history(box)
+        for (word in listOf("one", "two", "three")) h.addText(word)
+        val one = h.now.last()
+
+        assertEquals(one.id, h.edit(one, "ONE")!!.id)
+        assertEquals(listOf("ONE", "three", "two"), h.texts)
+        assertEquals("ONE", box.rows[one.id]?.text)
+
+        for (text in listOf(" \n", "a".repeat(LONGEST + 1))) assertEquals(null, h.edit(one, text))
+        assertEquals(listOf("ONE", "three", "two"), h.texts)
+
+        // Pinned while it was being edited.
+        h.pin(one.id, true)
+        assertTrue(h.edit(one, "1")!!.pinned)
+    }
+
+    @Test
+    fun `edited into the words of another, the two are one`() = runBlocking {
+        val box = Box()
+        val h = history(box)
+        h.addText("one", secret = true)
+        h.pin(h.now.single().id, true)
+        h.addText("two")
+
+        val edited = h.edit(h.now.last(), "one")!!
+        assertEquals(listOf(edited), h.now)
+        assertEquals(setOf(edited.id), box.rows.keys)
+        assertTrue(edited.pinned && edited.secret)
+    }
+
+    @Test
+    fun `deleted while it is edited, both can be there`() = runBlocking {
+        val h = history()
+        h.addText("one")
+        val gone = h.delete { true }
+        h.edit(gone.single(), "two")
+        h.restore(gone)
+        assertEquals(listOf("two", "one"), h.texts)
+        assertEquals(2, h.now.map { it.id }.toSet().size)
     }
 
     @Test

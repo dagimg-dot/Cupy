@@ -45,7 +45,9 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.cupy.app.history.Clip
 import dev.cupy.app.state.Model
+import dev.cupy.app.state.Tab
 import dev.cupy.app.ui.Button
 import dev.cupy.app.ui.Card
 import dev.cupy.app.ui.Glyph
@@ -112,9 +114,13 @@ class Slide(private val away: () -> Unit) {
     }
 }
 
-/** The clips at the edge of the screen, over whatever app is there. */
+/**
+ * The clips at the edge of the screen, over whatever app is there.
+ *
+ * @param app puts the panel away and shows Cupy itself.
+ */
 @Composable
-fun Panel(m: Model, host: Host, slide: Slide, settings: () -> Unit) = Look(host, m.settings) {
+fun Panel(m: Model, host: Host, slide: Slide, app: () -> Unit) = Look(host, m.settings) {
     val k = LocalColors.current
     val still = LocalStill.current
     val shape = RoundedCornerShape(Radius.sheet)
@@ -163,7 +169,10 @@ fun Panel(m: Model, host: Host, slide: Slide, settings: () -> Unit) = Look(host,
                         m.allow()
                     }
                 }
-                IconButton(Glyph.Settings, "Settings", color = k.secondary, size = 20.dp, then = settings)
+                IconButton(Glyph.Settings, "Settings", color = k.secondary, size = 20.dp) {
+                    m.go(Tab.Settings)
+                    app()
+                }
             }
 
             if (asking && m.allowed) Card(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
@@ -183,7 +192,12 @@ fun Panel(m: Model, host: Host, slide: Slide, settings: () -> Unit) = Look(host,
                 val clips = m.clips
                 if (clips?.isEmpty() == true) Text("Nothing copied yet.", Modifier.align(Alignment.Center).padding(18.dp), Size.control, k.secondary)
                 if (clips != null) key(slide.times) {
-                    ClipList(m, clips, 12.dp, swipes = false, headings = true, bottom = 12.dp) { if (m.copy(it)) slide.open = false }
+                    val edit = { clip: Clip ->
+                        m.go(Tab.Clips)
+                        m.edit(clip)
+                        app()
+                    }
+                    ClipList(m, clips, 12.dp, swipes = false, headings = true, bottom = 12.dp, edit = edit) { if (m.copy(it)) slide.open = false }
                 }
                 Told(m, Modifier.align(Alignment.BottomCenter).padding(10.dp))
             }

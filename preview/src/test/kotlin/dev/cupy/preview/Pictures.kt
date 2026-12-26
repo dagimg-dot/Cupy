@@ -2,17 +2,17 @@ package dev.cupy.preview
 
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import dev.cupy.app.screens.SplashAt
 import dev.cupy.app.state.Ink
-import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import dev.cupy.app.history.Clip
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Page
 import dev.cupy.app.state.Settings
 import dev.cupy.app.state.Tab
@@ -131,6 +131,22 @@ class Pictures {
     fun searching() = phone(usual, keyboard = 290.dp) {
         ui { model.open(Page.Search); model.search = "on" }
         shot("search")
+    }
+
+    @Test
+    fun editing() {
+        for (dark in listOf(true, false)) phone(usual, dark = dark, keyboard = 290.dp) {
+            ui { model.edit(usual[8]) }
+            shot("edit-${if (dark) "dark" else "light"}")
+        }
+        phone(usual, width = 360, height = 640, fontScale = 1.6f, keyboard = 290.dp) {
+            ui { model.edit(usual[8]) }
+            shot("edit-small")
+        }
+        phone(usual) {
+            ui.onNodeWithText("Bole, behind Edna Mall, third floor. Ring twice.").performTouchInput { longClick() }
+            shot("clips-held")
+        }
     }
 
     @Test

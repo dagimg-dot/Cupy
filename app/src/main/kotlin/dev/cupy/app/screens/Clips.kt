@@ -61,6 +61,7 @@ import dev.cupy.app.history.Body
 import dev.cupy.app.history.Clip
 import dev.cupy.app.history.Line
 import dev.cupy.app.history.bodyOf
+import dev.cupy.app.history.editable
 import dev.cupy.app.history.lines
 import dev.cupy.app.state.Model
 import dev.cupy.app.ui.EaseOut
@@ -92,7 +93,7 @@ private val SHAPE = RoundedCornerShape(Radius.card)
  * @param swipes whether a card can be swiped. In the panel that closes it instead.
  */
 @Composable
-fun ClipList(m: Model, clips: List<Clip>, edge: Dp, swipes: Boolean, headings: Boolean, bottom: Dp, modifier: Modifier = Modifier, tap: (Clip) -> Unit) {
+fun ClipList(m: Model, clips: List<Clip>, edge: Dp, swipes: Boolean, headings: Boolean, bottom: Dp, modifier: Modifier = Modifier, edit: (Clip) -> Unit = m::edit, tap: (Clip) -> Unit) {
     val k = LocalColors.current
     val still = LocalStill.current
     val state = rememberLazyStaggeredGridState()
@@ -131,6 +132,7 @@ fun ClipList(m: Model, clips: List<Clip>, edge: Dp, swipes: Boolean, headings: B
                             revealed = clip.id in revealed,
                             hold = { held = if (held == clip.id) null else clip.id },
                             reveal = { revealed = if (clip.id in revealed) revealed - clip.id else revealed + clip.id },
+                            edit = { edit(clip) },
                             tap = { if (held != null) held = null else tap(clip) },
                         )
                     }
@@ -142,15 +144,16 @@ fun ClipList(m: Model, clips: List<Clip>, edge: Dp, swipes: Boolean, headings: B
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ClipCard(m: Model, row: Line.Row, held: Boolean, revealed: Boolean, hold: () -> Unit, reveal: () -> Unit, tap: () -> Unit) {
+private fun ClipCard(m: Model, row: Line.Row, held: Boolean, revealed: Boolean, hold: () -> Unit, reveal: () -> Unit, edit: () -> Unit, tap: () -> Unit) {
     val k = LocalColors.current
     val touch = LocalHapticFeedback.current
     val clip = row.clip
     val hidden = clip.secret && !revealed
     val pin = if (clip.pinned) "Unpin" else "Pin"
 
-    val actions = listOf(
+    val actions = listOfNotNull(
         CustomAccessibilityAction(pin) { m.pin(clip); true },
+        if (clip.editable) CustomAccessibilityAction("Edit") { edit(); true } else null,
         CustomAccessibilityAction("Delete") { m.delete(clip); true },
     )
 
@@ -160,7 +163,7 @@ private fun ClipCard(m: Model, row: Line.Row, held: Boolean, revealed: Boolean, 
             .clip(SHAPE)
             .background(if (held) k.hover else k.panel)
             .border(1.dp, if (held) k.border else k.separator, SHAPE)
-            .combinedClickable(onClickLabel = "Copy", onLongClickLabel = "Pin or delete", onLongClick = { touch.performHapticFeedback(HapticFeedbackType.LongPress); hold() }, onClick = tap)
+            .combinedClickable(onClickLabel = "Copy", onLongClickLabel = if (clip.editable) "Pin, edit or delete" else "Pin or delete", onLongClick = { touch.performHapticFeedback(HapticFeedbackType.LongPress); hold() }, onClick = tap)
             .semantics { customActions = actions },
     ) {
         if (clip.image != null && !hidden) Picture(clip.image)
@@ -177,6 +180,7 @@ private fun ClipCard(m: Model, row: Line.Row, held: Boolean, revealed: Boolean, 
             if (clip.secret && !held) IconButton(if (revealed) Glyph.Hide else Glyph.Eye, if (revealed) "Hide" else "Show", here, k.secondary, 20.dp, reveal)
             if (held) Row(here.fillMaxWidth(), Arrangement.SpaceEvenly) {
                 IconButton(if (clip.pinned) Glyph.Unpin else Glyph.Pin, pin) { hold(); m.pin(clip) }
+                if (clip.editable) IconButton(Glyph.Edit, "Edit") { hold(); edit() }
                 IconButton(Glyph.Trash, "Delete", color = k.danger) { hold(); m.delete(clip) }
             }
         }

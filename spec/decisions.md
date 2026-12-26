@@ -33,3 +33,5 @@ Each one says what was chosen, what it was chosen over, and why. Any of them can
 **D15. The splash is the app's own.** Android's shows an icon in a circle and nothing else, so it has no room for the name. It only shows the color ours starts with, the page of the chosen theme, so that nothing flashes on the way in. The logo keeps its colors in every theme.
 
 **D16. A second permission, for the edge without accessibility.** D3 did without "Display over other apps". But banks' apps refuse to run beside accessibility, and turning it off took the handle away too. So there is one more permission, asked for only when it is needed. A window over other apps also keeps Cupy running, so it still needs no notification. Android may end it anyway, and then starts it again; after the phone restarts, the handle is back once Cupy is opened.
+
+**D17. Saving an edited clip copies it too.** A clip is edited to be pasted, so the button does both and says so. A sensitive text can't be edited: a keyboard may learn the words that are typed or changed in it. A very long one can't either, as the phone lays out all of it again for every letter.

@@ -66,6 +66,22 @@ class History(
 
     suspend fun pin(id: Long, on: Boolean) = locked { change { list -> list.map { if (it.id == id) it.copy(pinned = on) else it } } }
 
+    /** Other words for a clip, as if they were just copied. Null when there are none to keep. */
+    suspend fun edit(clip: Clip, text: String): Clip? = locked {
+        if (text.isBlank() || text.length > LONGEST) return@locked null
+
+        lateinit var edited: Clip
+        val removed = change { list ->
+            // Deleted in the meantime, it gets another id, as the old one can still come back.
+            val old = list.find { it.id == clip.id } ?: clip.copy(id = newId())
+            val same = list.find { it.id != old.id && it.text == text }
+            edited = old.copy(text = text, at = now(), pinned = old.pinned || same?.pinned == true, secret = old.secret || same?.secret == true)
+            list.filter { it.id != old.id && it !== same } + edited
+        }
+        drop(removed)
+        edited
+    }
+
     /** Gives back what was deleted, for `restore`. */
     suspend fun delete(which: (Clip) -> Boolean): List<Clip> = locked {
         val removed = change { list -> list.filterNot(which) }

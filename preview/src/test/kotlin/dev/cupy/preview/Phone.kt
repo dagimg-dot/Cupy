@@ -3,7 +3,7 @@ package dev.cupy.preview
 import dev.cupy.app.ui.Look
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Box as Room
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -48,7 +48,7 @@ private object Screen : CoroutineDispatcher() {
 const val NOW = 1_798_279_200_000
 
 /** The app, or the panel over some other app, on a made-up phone. */
-class Phone(val ui: DesktopComposeUiTest, val model: Model, val history: History, val computer: Computer, val around: Around, val slide: Slide) {
+class Phone(val ui: DesktopComposeUiTest, val model: Model, val history: History, val computer: Computer, val around: Around, val slide: Slide, val box: Box) {
     var aways = 0
 
     fun settle() = repeat(4) {
@@ -87,7 +87,8 @@ fun phone(
     val density = 2f
     val scope = CoroutineScope(SupervisorJob() + Screen)
     var clock = NOW
-    val history = History(Box(clips), Screen) { clock++ }
+    val box = Box(clips)
+    val history = History(box, Screen) { clock++ }
 
     try {
         runDesktopComposeUiTest((width * density).toInt(), (height * density).toInt()) {
@@ -98,17 +99,17 @@ fun phone(
             lateinit var phone: Phone
             val slide = Slide { phone.aways++ }
             runOnUiThread { model = Model(history, scope, around) { Instant.ofEpochMilli(NOW).atZone(ZoneId.systemDefault()).toLocalDate() } }
-            phone = Phone(this, model, history, computer, around, slide)
+            phone = Phone(this, model, history, computer, around, slide, box)
             runBlocking { history.open() }
 
             setContent {
                 CompositionLocalProvider(LocalDensity provides Density(density, fontScale)) {
-                    if (panel) Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xffdfe7ef), Color(0xffb9c7d6))))) {
-                        Panel(model, computer, slide) { model.go(dev.cupy.app.state.Tab.Settings) }
-                    } else Box(Modifier.fillMaxSize()) {
+                    if (panel) Room(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xffdfe7ef), Color(0xffb9c7d6))))) {
+                        Panel(model, computer, slide) { slide.open = false }
+                    } else Room(Modifier.fillMaxSize()) {
                         Cupy(model, computer)
                         Look(computer, model.settings, over)
-                        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(computer.keyboard).background(Color(0xff3a3a3c)))
+                        Room(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(computer.keyboard).background(Color(0xff3a3a3c)))
                     }
                 }
             }
