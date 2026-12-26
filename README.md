@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.svg" alt="" width="112">
+
 # cupy
 
 <p><strong>What you copied, a swipe away.</strong></p>

@@ -2,7 +2,7 @@
 <resources>
     <!-- What shows before the first frame. Graphite's page, as most people have it. -->
     <color name="page">#FFFFFF</color>
-    <color name="icon">#1B1B1B</color>
+    <color name="icon">#FFC4DC</color>
 
     <style name="Cupy" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/page</item>
