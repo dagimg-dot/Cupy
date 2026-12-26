@@ -34,9 +34,11 @@ Android shows "cupy pasted from your clipboard" when a copy is saved. That messa
 
 The app is signed with `cupy.keystore`, which Git ignores. Keep that file: a build signed with another key can't update an app that is installed.
 
-## Coming from Slat
+## Coming from Glide or Slat
 
-cupy is Slat, written again. It is a separate app and starts with an empty history. Turn Slat off, or there will be two handles.
+This app began as Glide in January 2026 and became Slat that September. cupy is the same idea, written again from the start.
+
+Android sees it as a separate app, so it doesn't update Glide or Slat, and its history starts empty. Turn the old one off, or there will be two handles.
 
 ## Credits
 
