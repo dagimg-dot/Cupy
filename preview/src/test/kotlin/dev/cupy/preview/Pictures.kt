@@ -1,0 +1,117 @@
+package dev.cupy.preview
+
+import dev.cupy.app.state.Ink
+import dev.cupy.app.state.Extent
+import dev.cupy.app.state.Edge
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import dev.cupy.app.history.Clip
+import dev.cupy.app.state.Page
+import dev.cupy.app.state.Settings
+import dev.cupy.app.state.Tab
+import org.junit.Test
+
+/** Pictures of every screen, in build/shots, for somebody to look at. */
+class Pictures {
+    @Test
+    fun app() {
+        for (dark in listOf(true, false)) phone(usual, dark = dark, blurs = true) {
+            val look = if (dark) "dark" else "light"
+            shot("clips-$look")
+            ui { model.go(Tab.Settings) }
+            shot("settings-$look")
+        }
+    }
+
+    @Test
+    fun panel() {
+        for (dark in listOf(true, false)) phone(usual, dark = dark, panel = true) {
+            val look = if (dark) "dark" else "light"
+            ui { slide.open = true }
+            shot("panel-$look")
+            ui.onNodeWithText("Bole, behind Edna Mall, third floor. Ring twice.").performTouchInput { longClick() }
+            shot("panel-held-$look")
+            ui { slide.grab(); slide.pull(-slide.wide * 0.5f) }
+            shot("panel-pulled-$look")
+        }
+    }
+
+    @Test
+    fun edges() {
+        for (dark in listOf(true, false)) phone(usual, dark = dark) {
+            ui { model.open(Page.Edge) }
+            shot("edge-${if (dark) "dark" else "light"}")
+        }
+
+        phone(usual, Settings(edge = Edge(color = Ink.Black))) {
+            ui { model.open(Page.Edge) }
+            shot("edge-black")
+        }
+
+        val left = Settings(edge = Edge(left = true, Extent.Large, Ink.Orange, Extent.Large))
+        phone(usual, left) {
+            ui { model.open(Page.Edge) }
+            shot("edge-left")
+        }
+        phone(usual, left, panel = true, width = 411, height = 911) {
+            ui { slide.open = true }
+            shot("panel-left-large")
+        }
+        phone(usual, Settings(edge = Edge(panel = Extent.Small)), panel = true) {
+            ui { slide.open = true }
+            shot("panel-small-size")
+        }
+    }
+
+    @Test
+    fun others() = phone(usual) {
+        ui { model.clearing = true }
+        shot("clear")
+        ui { model.clearing = false; model.delete(usual[2]) }
+        shot("deleted")
+        ui { model.open(Page.Themes) }
+        shot("themes")
+    }
+
+    @Test
+    fun trouble() = phone(listOf(Clip(1, image = "broken", at = NOW), Clip(2, "A clip", at = NOW - 1, from = "gone"))) {
+        ui { model.allowed = false }
+        shot("not-allowed")
+        ui { model.go(Tab.Settings) }
+        shot("not-allowed-settings")
+    }
+
+    @Test
+    fun beginning() = phone {
+        shot("empty")
+        ui { model.allowed = false }
+        shot("start")
+    }
+
+    @Test
+    fun emptyPanel() = phone(panel = true) {
+        ui { slide.open = true }
+        shot("panel-empty")
+    }
+
+    @Test
+    fun searching() = phone(usual, keyboard = 290.dp) {
+        ui { model.open(Page.Search); model.search = "on" }
+        shot("search")
+    }
+
+    @Test
+    fun small() {
+        phone(usual, Settings(lightTheme = "gruvbox-light"), dark = false, width = 360, height = 640, fontScale = 1.6f) {
+            shot("small-clips")
+            ui { model.go(Tab.Settings) }
+            shot("small-settings")
+        }
+        phone(usual, panel = true, width = 360, height = 640, fontScale = 1.6f) {
+            ui { slide.open = true }
+            shot("small-panel")
+        }
+    }
+}
