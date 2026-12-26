@@ -15,6 +15,7 @@ activity-compose = { group = "androidx.activity", name = "activity-compose", ver
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 desktop-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "composeDesktop" }
 desktop-linux-arm64 = { group = "org.jetbrains.compose.desktop", name = "desktop-jvm-linux-arm64", version.ref = "composeDesktop" }
+desktop-linux-x64 = { group = "org.jetbrains.compose.desktop", name = "desktop-jvm-linux-x64", version.ref = "composeDesktop" }
 desktop-test = { group = "org.jetbrains.compose.ui", name = "ui-test-junit4", version.ref = "composeDesktop" }
 json = { group = "org.json", name = "json", version.ref = "json" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }

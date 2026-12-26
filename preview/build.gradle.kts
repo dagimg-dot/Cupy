@@ -14,7 +14,7 @@ sourceSets.main {
 
 dependencies {
     implementation(libs.desktop.foundation)
-    implementation(libs.desktop.linux.arm64)
+    implementation(if (System.getProperty("os.arch") == "aarch64") libs.desktop.linux.arm64 else libs.desktop.linux.x64)
     implementation(libs.json)
     testImplementation(libs.desktop.test)
     testImplementation(libs.junit)
