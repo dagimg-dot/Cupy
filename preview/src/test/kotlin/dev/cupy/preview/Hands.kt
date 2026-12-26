@@ -72,10 +72,12 @@ class Hands {
     }
 
     @Test
-    fun `an image that is gone says so`() = phone(clips("one")) {
+    fun `what can't be copied says why`() = phone(clips("one") + Clip(2, image = "x.png", at = NOW - 9000)) {
         around.canCopy = false
-        tap("one")
+        press("Image")
         ui.onNodeWithText("This image is no longer there.").assertIsDisplayed()
+        tap("one")
+        ui.onNodeWithText("This is too long to copy.").assertIsDisplayed()
     }
 
     @Test

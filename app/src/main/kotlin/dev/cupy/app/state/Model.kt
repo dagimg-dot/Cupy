@@ -111,7 +111,7 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
 
     fun copy(clip: Clip): Boolean {
         if (!outside.copy(clip)) {
-            tell(Notice("This image is no longer there."))
+            tell(Notice(if (clip.image != null) "This image is no longer there." else "This is too long to copy."))
             return false
         }
 

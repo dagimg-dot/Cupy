@@ -87,3 +87,4 @@ Motion follows the phone's own setting for animations.
 | Clearing | 42 clips deleted, with Undo |
 | Copying from the app, before Android 13 | Copied. Later ones say so themselves. |
 | An image that is gone | This image is no longer there. |
+| A text Android refuses to take | This is too long to copy. |
