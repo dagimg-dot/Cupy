@@ -1,5 +1,7 @@
 package dev.cupy.preview
 
+import dev.cupy.app.ui.Look
+import androidx.compose.runtime.Composable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -79,6 +81,7 @@ fun phone(
     height: Int = 800,
     fontScale: Float = 1f,
     keyboard: Dp = 0.dp,
+    over: @Composable () -> Unit = {},
     then: Phone.() -> Unit,
 ) {
     val density = 2f
@@ -104,6 +107,7 @@ fun phone(
                         Panel(model, computer, slide) { model.go(dev.cupy.app.state.Tab.Settings) }
                     } else Box(Modifier.fillMaxSize()) {
                         Cupy(model, computer)
+                        Look(computer, model.settings, over)
                         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(computer.keyboard).background(Color(0xff3a3a3c)))
                     }
                 }

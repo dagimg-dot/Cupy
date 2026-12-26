@@ -1,5 +1,9 @@
 package dev.cupy.preview
 
+import dev.cupy.app.screens.Splash
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import dev.cupy.app.state.Ink
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
@@ -32,6 +36,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import javax.swing.SwingUtilities
 
 /** What a person does with their hands, through to what is kept after it. */
 class Hands {
@@ -303,5 +308,36 @@ class Hands {
         ui { computer.back!!() }
         assertNull(computer.back)
         assertEquals(0, ui.onAllNodesWithContentDescription("Back").fetchSemanticsNodes().size)
+    }
+
+    /** Whether the splash is still there after each of these milliseconds. */
+    private fun splash(vararg waits: Int, still: Boolean = false, tapped: Boolean = false): List<Boolean> {
+        var shown by mutableStateOf(false)
+        val seen = mutableListOf<Boolean>()
+
+        phone(usual, over = { if (shown) Splash { shown = false } }) {
+            computer.still = still
+            ui.mainClock.autoAdvance = false
+            ui.runOnUiThread { shown = true }
+
+            for (wait in waits) {
+                repeat(wait / 16) {
+                    ui.mainClock.advanceTimeByFrame()
+                    SwingUtilities.invokeAndWait {}
+                }
+                seen += shown
+                if (tapped) ui.onRoot().performTouchInput { click() }
+            }
+
+            assertNull(around.copied)
+        }
+        return seen
+    }
+
+    @Test
+    fun `the splash ends by itself, sooner with a tap, and isn't there without animations`() {
+        assertEquals(listOf(true, true, false), splash(1000, 1000, 300))
+        assertEquals(listOf(true, false), splash(1000, 400, tapped = true))
+        assertEquals(listOf(false), splash(100, still = true))
     }
 }

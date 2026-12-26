@@ -29,6 +29,7 @@ import java.io.File
 
 /** A made-up phone: bars of the usual height, and a keyboard that is only the room it takes. */
 class Computer(private val dark: Boolean, override val blurs: Boolean = true) : Host {
+    var still = false
     var keyboard by mutableStateOf(0.dp)
     var back: (() -> Unit)? = null
 
@@ -42,7 +43,7 @@ class Computer(private val dark: Boolean, override val blurs: Boolean = true) : 
     override fun touchedBySpeech() = false
 
     @Composable
-    override fun still() = false
+    override fun still() = still
 
     @Composable
     override fun statusBar() = WindowInsets(top = 28.dp)

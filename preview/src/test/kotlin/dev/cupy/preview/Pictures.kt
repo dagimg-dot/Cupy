@@ -1,5 +1,6 @@
 package dev.cupy.preview
 
+import dev.cupy.app.screens.SplashAt
 import dev.cupy.app.state.Ink
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
@@ -63,6 +64,13 @@ class Pictures {
             ui { slide.open = true }
             shot("panel-small-size")
         }
+    }
+
+    @Test
+    fun splash() {
+        for (t in listOf(150, 420, 800, 1300, 1700, 1880, 2030)) phone(usual, over = { SplashAt({ t.toFloat() }) }) { shot("splash-$t") }
+        for (theme in listOf("graphite-light", "gruvbox-light")) phone(usual, Settings(lightTheme = theme), dark = false, over = { SplashAt({ 1700f }) }) { shot("splash-$theme") }
+        for (theme in listOf("dracula", "solarized-dark")) phone(usual, Settings(darkTheme = theme), over = { SplashAt({ 1700f }) }) { shot("splash-$theme") }
     }
 
     @Test

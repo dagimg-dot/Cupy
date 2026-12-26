@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android's own splash is only the color: the app draws the rest, which Android's has no room for. -->
+    <style name="Cupy" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenBackground">@color/page</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+
+    <!-- Each theme's page, from themes.json. Android draws it before the app runs, so it can't be asked for one. -->
+    <style name="Splash_graphite_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#141414</item></style>
+    <style name="Splash_graphite_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#FFFFFF</item></style>
+    <style name="Splash_ayu_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#0B0E14</item></style>
+    <style name="Splash_ayu_mirage" parent="Cupy"><item name="android:windowSplashScreenBackground">#1F2430</item></style>
+    <style name="Splash_catppuccin_frappe" parent="Cupy"><item name="android:windowSplashScreenBackground">#303446</item></style>
+    <style name="Splash_catppuccin_latte" parent="Cupy"><item name="android:windowSplashScreenBackground">#EFF1F5</item></style>
+    <style name="Splash_catppuccin_macchiato" parent="Cupy"><item name="android:windowSplashScreenBackground">#24273A</item></style>
+    <style name="Splash_catppuccin_mocha" parent="Cupy"><item name="android:windowSplashScreenBackground">#1E1E2E</item></style>
+    <style name="Splash_dracula" parent="Cupy"><item name="android:windowSplashScreenBackground">#282A36</item></style>
+    <style name="Splash_elementary_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#2D2D2D</item></style>
+    <style name="Splash_elementary_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#FAFAFA</item></style>
+    <style name="Splash_evergarden_fall" parent="Cupy"><item name="android:windowSplashScreenBackground">#232A2E</item></style>
+    <style name="Splash_evergarden_spring" parent="Cupy"><item name="android:windowSplashScreenBackground">#2B3438</item></style>
+    <style name="Splash_evergarden_summer" parent="Cupy"><item name="android:windowSplashScreenBackground">#D7E1EB</item></style>
+    <style name="Splash_evergarden_winter" parent="Cupy"><item name="android:windowSplashScreenBackground">#1E2528</item></style>
+    <style name="Splash_gruvbox_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#282828</item></style>
+    <style name="Splash_gruvbox_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#FBF1C7</item></style>
+    <style name="Splash_kanagawa" parent="Cupy"><item name="android:windowSplashScreenBackground">#1F1F28</item></style>
+    <style name="Splash_libadwaita_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#222226</item></style>
+    <style name="Splash_libadwaita_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#FAFAFB</item></style>
+    <style name="Splash_nord" parent="Cupy"><item name="android:windowSplashScreenBackground">#2E3440</item></style>
+    <style name="Splash_nord_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#ECEFF4</item></style>
+    <style name="Splash_one_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#282C34</item></style>
+    <style name="Splash_rose_pine" parent="Cupy"><item name="android:windowSplashScreenBackground">#191724</item></style>
+    <style name="Splash_rose_pine_dawn" parent="Cupy"><item name="android:windowSplashScreenBackground">#FAF4ED</item></style>
+    <style name="Splash_rose_pine_moon" parent="Cupy"><item name="android:windowSplashScreenBackground">#232136</item></style>
+    <style name="Splash_solarized_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#002B36</item></style>
+    <style name="Splash_solarized_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#FDF6E3</item></style>
+    <style name="Splash_solarized_osaka" parent="Cupy"><item name="android:windowSplashScreenBackground">#001419</item></style>
+    <style name="Splash_tokyo_night" parent="Cupy"><item name="android:windowSplashScreenBackground">#1A1B26</item></style>
+    <style name="Splash_tokyo_night_storm" parent="Cupy"><item name="android:windowSplashScreenBackground">#24283B</item></style>
+    <style name="Splash_vesper" parent="Cupy"><item name="android:windowSplashScreenBackground">#101010</item></style>
+    <style name="Splash_zenwritten_dark" parent="Cupy"><item name="android:windowSplashScreenBackground">#191919</item></style>
+    <style name="Splash_zenwritten_light" parent="Cupy"><item name="android:windowSplashScreenBackground">#EEEEEE</item></style>
+</resources>

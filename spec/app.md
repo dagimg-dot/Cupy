@@ -20,6 +20,8 @@ Two pages in the bar at the bottom, Clips and Settings, with a round button for 
 
 Clips has the same list with more room. A swipe to the right pins a clip or takes the pin away, and a swipe to the left deletes it. Holding a clip shows the same two as buttons in place of the line under it, so no card moves, and a screen reader has them as actions of the card.
 
+When it is opened, a pill copies itself on the theme's page, the two lean into a heart, and the name comes under it. Then the logo fades, and the app comes in after it. That takes two seconds, and a tap goes straight to the fading. It is only there when Cupy starts, not when somebody comes back to it or comes from the gear in the panel. With the phone's animations off, or with TalkBack, there is none of it.
+
 ## A clip
 
 Each is a card, as tall as what is in it. They stand in as many columns as there is room for: two on a phone, one in the panel or when words are very large.

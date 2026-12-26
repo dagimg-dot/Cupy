@@ -29,3 +29,5 @@ Each one says what was chosen, what it was chosen over, and why. Any of them can
 **D13. Cards in columns.** At first a clip was plain words on the page, as a todo is in doto. But clips aren't alike: where one ended was hard to see, and an address looked like a code. In cards of their own height, twice as many fit and each kind can look like what it is. What a text is gets guessed from the text alone; a wrong guess only changes how it looks.
 
 **D14. The handle has colors of its own, the panel has the theme's.** The handle is over other apps, whose colors no theme knows, so it may need one that stands out. The panel is a page of Cupy, with 34 themes to choose from; a second color for it could make its words unreadable.
+
+**D15. The splash is the app's own.** Android's shows an icon in a circle and nothing else, so it has no room for the name. It only shows the color ours starts with, the page of the chosen theme, so that nothing flashes on the way in. The logo keeps its colors in every theme.

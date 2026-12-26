@@ -1,5 +1,7 @@
 package dev.cupy.preview
 
+import org.json.JSONArray
+import java.io.File
 import dev.cupy.app.history.Body
 import dev.cupy.app.history.Clip
 import dev.cupy.app.history.Heard
@@ -241,5 +243,14 @@ class Rules {
         assertEquals(Settings(), Settings.read("""{"edge":{"handle":"Huge","color":7}}"""))
         assertEquals(Settings(), Settings.read("""{"save":true}"""))
         assertEquals(Settings(), Settings.read(null))
+    }
+
+    @Test
+    fun `Android's splash has the page of every theme`() {
+        val styles = File("../app/src/main/res/values-v31/theme.xml").readText()
+        val said = Regex("""Splash_(\w+)".*?#(\w{6})<""").findAll(styles).associate { it.groupValues[1] to it.groupValues[2].lowercase() }
+        val themes = JSONArray(File("../app/src/main/assets/themes.json").readText())
+
+        assertEquals(List(themes.length()) { themes.getJSONObject(it) }.associate { it.getString("id").replace('-', '_') to it.getString("page").drop(2) }, said)
     }
 }
