@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watcher">Cupy notices when you copy something in any app and saves it, and shows a handle at the edge of the screen to get it back. It hears that a button was tapped or a window opened, and can\'t read what is on the screen. Everything stays on this phone.</string>
+    <string name="watcher_short">Saves what you copy</string>
+</resources>
