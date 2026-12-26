@@ -1,0 +1,47 @@
+# Runs only when a version's tag is pushed. It tests, builds and signs that version, and publishes it with the tag's message as its notes.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: The tag is the app's version
+        run: grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" app/build.gradle.kts
+
+      # With another key, nobody could update what they have installed.
+      - name: Get the key, and see that it is the right one
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+        run: |
+          printf %s "$KEYSTORE" | base64 -d > cupy.keystore
+          keytool -list -v -keystore cupy.keystore -storepass android | grep -qF "60:0A:F1:AB:93:25:02:5E:A8:1A:01:44:98:16:77:95:ED:77:43:A5:9B:3F:2C:B6:9E:86:4D:CF:4C:A6:5C:73"
+
+      - name: Test and build
+        run: |
+          pipx install uv
+          ./gradlew --no-daemon :preview:test :app:assembleRelease
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The checkout has the tag without its message.
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          apk="Cupy_$GITHUB_REF_NAME.apk"
+          mv app/build/outputs/apk/release/app-release.apk "$apk"
+          gh release create "$GITHUB_REF_NAME" "$apk" --verify-tag --title "Cupy ${GITHUB_REF_NAME#v}" --notes-from-tag
