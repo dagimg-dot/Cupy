@@ -28,7 +28,11 @@ class Watcher : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val from = event.packageName?.toString() ?: return
-        if (from == packageName) return
+        if (from == packageName) {
+            // In Cupy itself, and not in the panel: what is copied there is from no other app.
+            if (event.className == MainActivity::class.java.name) app = null
+            return
+        }
 
         val heard = when (event.eventType) {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> Heard.Window
