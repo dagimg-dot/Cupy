@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         cupy.model.shown()
         cupy.model.allowed = cupy.phone.isAllowed()
+        cupy.model.floats = cupy.phone.isFloating()
     }
 
     override fun onWindowFocusChanged(has: Boolean) {

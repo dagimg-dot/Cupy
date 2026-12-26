@@ -35,6 +35,11 @@ interface Outside {
 
     /** Android's page where Cupy is allowed to see what is copied. */
     fun openAccess()
+
+    fun refuseAccess()
+
+    /** Android's page where Cupy is allowed to show over other apps. */
+    fun openFloating()
 }
 
 /** What is on show in the app and in the panel, and what a person can do to it. Only for the main thread. */
@@ -49,6 +54,9 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
 
     /** Android lets Cupy see what is copied. */
     var allowed by mutableStateOf(true)
+
+    /** Android lets the handle and the panel show over other apps without that. */
+    var floats by mutableStateOf(true)
 
     var today by mutableStateOf(clock())
         private set
@@ -92,6 +100,14 @@ class Model(private val history: History, private val scope: CoroutineScope, pri
     }
 
     fun allow() = outside.openAccess()
+
+    fun refuse() = scope.launch {
+        // The panel is on its way out, and its window goes with the permission.
+        delay(350)
+        outside.refuseAccess()
+    }
+
+    fun float() = outside.openFloating()
 
     fun copy(clip: Clip): Boolean {
         if (!outside.copy(clip)) {

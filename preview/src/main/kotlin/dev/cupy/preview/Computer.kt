@@ -87,6 +87,8 @@ class Around(settings: Settings) : Outside {
     var copied: Clip? = null
     var cleared = false
     var asked = 0
+    var refused = false
+    var askedToFloat = false
     var canCopy = true
     override var tellsOfCopies = true
 
@@ -107,6 +109,14 @@ class Around(settings: Settings) : Outside {
 
     override fun openAccess() {
         asked++
+    }
+
+    override fun refuseAccess() {
+        refused = true
+    }
+
+    override fun openFloating() {
+        askedToFloat = true
     }
 }
 

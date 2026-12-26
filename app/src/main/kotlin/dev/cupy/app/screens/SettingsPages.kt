@@ -98,7 +98,11 @@ fun SettingsPage(m: Model, bar: BarState) {
         ) {
             Card {
                 if (!m.allowed) {
-                    Named("Accessibility is off", "Cupy needs it to see what you copy and to draw the handle", Modifier.press(then = m::allow), LocalColors.current.danger) { Onward() }
+                    Named("Accessibility is off", "Cupy needs it to save what you copy as you copy it", Modifier.press(then = m::allow), LocalColors.current.danger) { Onward() }
+                    Line()
+                }
+                if (!m.floats) {
+                    Named("Show over other apps", "Keeps the handle while accessibility is off", Modifier.press(then = m::float)) { Onward() }
                     Line()
                 }
                 Named("Save what I copy", "And show the handle at the edge of the screen", Modifier.toggleable(s.save, role = Role.Switch) { m.set(s.copy(save = it)) }) { Switch(s.save) }

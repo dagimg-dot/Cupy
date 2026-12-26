@@ -5,10 +5,13 @@ import android.app.ActivityManager
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.ImageDecoder
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
+import android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION
 import android.provider.Settings.Global
+import android.provider.Settings.canDrawOverlays
 import android.util.LruCache
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.compose.BackHandler
@@ -128,6 +131,14 @@ class Phone(private val app: CupyApp) : Host, Outside {
                 .putExtra(":settings:show_fragment_args", Bundle().apply { putString(":settings:fragment_args_key", row) }),
         )
     }
+
+    override fun refuseAccess() {
+        Watcher.running?.disableSelf()
+    }
+
+    fun isFloating() = canDrawOverlays(app)
+
+    override fun openFloating() = app.startActivity(Intent(ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", app.packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     private companion object {
         /** In dp, twice as large as it is drawn. */

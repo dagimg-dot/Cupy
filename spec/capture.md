@@ -34,3 +34,5 @@ Nothing about a clip is ever written to the log.
 ## The windows
 
 The service draws the handle and the panel itself. Such windows also show over a locked phone, so both go when the screen turns off and come back when the phone is unlocked.
+
+Without accessibility they are ordinary windows over other apps, of the application and not of the service. The panel's gets the focus like the other, so it reads the clipboard when it opens. It can't tell which app a clip came from.
