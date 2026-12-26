@@ -47,6 +47,7 @@ import dev.cupy.app.state.Edge
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Ink
 import dev.cupy.app.state.Model
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Page
 import dev.cupy.app.ui.BarState
 import dev.cupy.app.ui.CARDS
@@ -166,6 +167,8 @@ fun EdgePage(m: Model) {
                         }
                     }
                 }
+                Line()
+                Choice("Handle opacity") { Segments(Opacity.entries, edge.opacity, Opacity::label) { set(edge.copy(opacity = it)) } }
             }
 
             Card {
@@ -208,7 +211,7 @@ private fun Drawn(edge: Edge, open: Boolean) {
         if (!open) {
             // Thicker than it is, or it could hardly be seen.
             val thick = edge.thick * unit * 2
-            box(edge.color.shown, 3.dp.toPx(), size.height * 0.35f, thick, edge.long * unit, thick / 2)
+            box(edge.color.shown.copy(alpha = edge.opacity.part), 3.dp.toPx(), size.height * 0.35f, thick, edge.long * unit, thick / 2)
             if (edge.color == Ink.Black || edge.color == Ink.White) box(k.tertiary, 3.dp.toPx(), size.height * 0.35f, thick, edge.long * unit, thick / 2, Stroke(1.dp.toPx() / 2))
             return@Canvas
         }

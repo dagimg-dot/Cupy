@@ -66,7 +66,8 @@ Headings are Pinned, Today, Yesterday and Earlier.
 |---|---|
 | Side | Left or right (at first right). The handle, the panel and their gestures all change sides. |
 | Handle size | Small, medium (at first) or large: how long and how thick it is. The part that can be touched is as wide in each. |
-| Handle color | Gray (at first) and nine others. It is a little see-through until it is touched. |
+| Handle color | Gray (at first) and nine others. |
+| Handle opacity | Low, medium or high (at first). High is a little see-through too. While it is touched, it is solid in each. |
 | Panel size | Small, medium (at first) or large. In the large one two columns of cards fit on most phones. A strip beside it always stays free, for the tap that closes it. |
 | Panel color | The theme's; the row opens Themes |
 

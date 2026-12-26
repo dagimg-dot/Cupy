@@ -3,6 +3,7 @@ package dev.cupy.app.android
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
@@ -78,8 +79,11 @@ class Handle(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         val thick = (if (doing == Doing.Moving) look.thick + 3 else look.thick) * dp
         val left = if (look.left) 3 * dp else width - 3 * dp - thick
-        fill.color = look.color.rgb or if (doing == Doing.Nothing) 0xE6000000.toInt() else 0xFF000000.toInt()
-        rim.color = if (look.color == Ink.Black) 0x66FFFFFF else 0x40000000
+        val seen = if (doing == Doing.Nothing) look.opacity.part else 1f
+        fill.color = look.color.rgb
+        fill.alpha = (seen * 0xFF).toInt()
+        rim.color = if (look.color == Ink.Black) Color.WHITE else Color.BLACK
+        rim.alpha = (seen * if (look.color == Ink.Black) 0x66 else 0x40).toInt()
 
         for (paint in listOf(fill, rim)) canvas.drawRoundRect(left, 6 * dp, left + thick, height - 6 * dp, thick / 2, thick / 2, paint)
     }

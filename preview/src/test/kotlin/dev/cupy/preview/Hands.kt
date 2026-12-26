@@ -5,6 +5,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import dev.cupy.app.state.Ink
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
 import androidx.compose.ui.test.performScrollTo
@@ -320,10 +321,11 @@ class Hands {
         tap("Edge panel")
         tap("Left")
         press("Blue")
-        ui.onAllNodesWithText("Large")[0].performClick()
+        ui.onNodeWithText("Low").performScrollTo().performClick()
+        ui.onAllNodesWithText("Large")[0].performScrollTo().performClick()
         ui.onAllNodesWithText("Small")[1].performScrollTo().performClick()
         settle()
-        assertEquals(Edge(left = true, Extent.Large, Ink.Blue, Extent.Small), Settings.read(around.saved).edge)
+        assertEquals(Edge(left = true, Extent.Large, Ink.Blue, Extent.Small, Opacity.Low), Settings.read(around.saved).edge)
     }
 
     @Test

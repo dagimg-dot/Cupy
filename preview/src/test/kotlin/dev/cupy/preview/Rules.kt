@@ -16,6 +16,7 @@ import dev.cupy.app.state.Appearance
 import dev.cupy.app.state.Edge
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Ink
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -237,7 +238,7 @@ class Rules {
 
     @Test
     fun `settings come back as they were, and nonsense is ignored`() {
-        val chosen = Settings(save = false, appearance = Appearance.Dark, darkTheme = "nord", edge = Edge(left = true, Extent.Large, Ink.Blue, Extent.Small))
+        val chosen = Settings(save = false, appearance = Appearance.Dark, darkTheme = "nord", edge = Edge(left = true, Extent.Large, Ink.Blue, Extent.Small, Opacity.Low))
         assertEquals(chosen, Settings.read(chosen.write()))
         assertEquals(Settings(), Settings.read("{oops"))
         assertEquals(Settings(), Settings.read("""{"edge":{"handle":"Huge","color":7}}"""))

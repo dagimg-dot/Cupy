@@ -13,7 +13,7 @@
 cupy keeps the text and images you copy on an Android phone. Pull the handle at the edge of the screen in any app, tap a clip, and paste it.
 
 - Tap a clip to copy it again. Swipe it right to pin it, left to delete it, or hold it for both. In the panel, hold it.
-- Hold the handle to move it up or down. Its side, size and color are in Settings, under Edge panel.
+- Hold the handle to move it up or down. Its side, size, color and opacity are in Settings, under Edge panel.
 - It keeps the last 500 clips. Pinned ones stay.
 - What an app marks as sensitive, such as a password, is kept hidden until you ask to see it.
 - Some banks' apps refuse to run while any app has accessibility. The figure at the top of the panel turns cupy's off. The handle stays, and cupy then saves only what is on the clipboard when you open the panel.

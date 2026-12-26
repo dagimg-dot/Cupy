@@ -4,10 +4,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import dev.cupy.app.screens.SplashAt
 import dev.cupy.app.state.Ink
+import dev.cupy.app.state.Opacity
 import dev.cupy.app.state.Extent
 import dev.cupy.app.state.Edge
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import dev.cupy.app.history.Clip
@@ -64,6 +66,12 @@ class Pictures {
         phone(usual, Settings(edge = Edge(color = Ink.Black))) {
             ui { model.open(Page.Edge) }
             shot("edge-black")
+        }
+
+        phone(usual, Settings(edge = Edge(color = Ink.Orange, opacity = Opacity.Low))) {
+            ui { model.open(Page.Edge) }
+            ui.onNodeWithText("Handle opacity").performScrollTo()
+            shot("edge-low")
         }
 
         val left = Settings(edge = Edge(left = true, Extent.Large, Ink.Orange, Extent.Large))
