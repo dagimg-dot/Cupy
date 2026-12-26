@@ -1,17 +1,16 @@
+.gradle/
+build/
+.kotlin/
+local.properties
 *.iml
-.gradle
-/local.properties
+.DS_Store
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-keystore.properties
+# Signs every build of the app: another key can't update what is installed.
+*.keystore
 *.jks
+keystore.properties
